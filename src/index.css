@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&display=swap');
+@import "tailwindcss";
+
+/* ─── Reset ─── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── Hide default cursor everywhere ─── */
+*, *::before, *::after {
+  cursor: none !important;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar        { width: 3px; }
+::-webkit-scrollbar-track  { background: #0a0a0a; }
+::-webkit-scrollbar-thumb  { background: #222; border-radius: 2px; }
+
+/* ─── Grain overlay ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  opacity: 0.028;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ─── Custom cursor ─── */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: #ffffff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease,
+              border-color 0.3s ease, opacity 0.2s ease;
+}
+
+/* Cursor states */
+.cursor-dot.hovering  { width: 8px; height: 8px; }
+.cursor-ring.hovering {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.cursor-dot.clicking  { width: 4px; height: 4px; opacity: 0.7; }
+.cursor-ring.clicking { width: 28px; height: 28px; }
+
+/* ─── Section transitions ─── */
+.section-fade-top {
+  position: relative;
+}
+
+.section-fade-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, #0a0a0a, transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ─── Text accent color ─── */
+.accent { color: rgba(180, 200, 255, 0.9); }
+.accent-border { border-color: rgba(180, 200, 255, 0.3); }
+
+.section-glow {
+  text-shadow: 0 0 80px rgba(180, 200, 255, 0.15);
+}
+
+/* Card depth — adds inner shadow to dark cards */
+.card-depth {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+              linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02)) border-box;
+  border: 1px solid transparent;
+}
+
+/* ─── Selection color ─── */
+::selection {
+  background: rgba(180, 200, 255, 0.2);
+  color: #ffffff;
+}
+
+/* ─── Smooth image rendering ─── */
+img, canvas {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* ─── Mobile fixes ─── */
+
+/* Restore default cursor on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  *, *::before, *::after {
+    cursor: auto !important;
+  }
+  body {
+    cursor: auto !important;
+  }
+}
+
+/* Mobile typography scale */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* Prevent text overflow on mobile */
+@media (max-width: 768px) {
+  h1, h2, h3 {
+    word-break: break-word;
+    hyphens: auto;
+  }
+}
+
+/* Fix canvas sizing on mobile */
+@media (max-width: 768px) {
+  canvas {
+    touch-action: pan-y !important;
+  }
+}
+
+/* Smooth momentum scrolling on iOS */
+html {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent zoom on input focus on iOS */
+input, textarea, select {
+  font-size: 16px !important;
+}
